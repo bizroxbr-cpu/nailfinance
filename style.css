@@ -1,0 +1,545 @@
+/* Базовые настройки и палитра бьюти-стиля */
+:root {
+    --bg-color: #FFF8FA;        /* Нежный пудрово-молочный фон */
+    --card-bg: #FFFFFF;         /* Чисто белые карточки */
+    --primary: #FF6B95;         /* Сочный розово-малиновый акцент */
+    --primary-hover: #E85680;
+    --primary-light: #FFE6EE;   /* Светло-розовый для подложек */
+    --text-main: #2D232E;       /* Мягкий темно-сливовый вместо резкого черного */
+    --text-muted: #8A7A85;      /* Приглушенный серо-розовый для подписей */
+    --green: #2EC4B6;           /* Мятно-зеленый для прибыли */
+    --red: #FF5A5F;             /* Кораллово-красный для расходов и долгов */
+    --border-radius: 20px;      /* Крупное закругление углов */
+    --shadow: 0 8px 24px rgba(255, 107, 149, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    padding-bottom: 100px; /* Место под нижнее меню */
+    line-height: 1.5;
+}
+
+/* Верхняя шапка */
+.app-header {
+    background-color: var(--card-bg);
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-content {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content h1 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.badge {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Контейнер (имитация мобильного экрана на ПК) */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px;
+}
+
+/* Управление переключением экранов */
+.screen {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.section-header-row h2 {
+    margin-bottom: 0;
+}
+
+.month-select {
+    padding: 8px 12px;
+    border: 1.5px solid #F0E1E6;
+    border-radius: 14px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.month-select:focus {
+    border-color: var(--primary);
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* Карточки */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.edit-card {
+    border: 2px solid var(--primary);
+    background: #FFFDFD;
+}
+
+.edit-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* Прогресс-бар выполнения плана */
+.plan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.plan-header strong {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background-color: var(--primary-light);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF8FA3, var(--primary));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+/* Сетка показателей 2x2 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    margin-bottom: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.stat-card.income .stat-value { color: var(--text-main); }
+.stat-card.expense .stat-value { color: var(--red); }
+.stat-card.profit .stat-value { color: var(--green); }
+.stat-card.debt .stat-value { color: #F59E0B; }
+
+/* Инфо-карточки */
+.info-card {
+    background: linear-gradient(135deg, #FFF0F5 0%, #FFFFFF 100%);
+    border: 1px solid var(--primary-light);
+}
+
+.info-card p {
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Формы и поля ввода */
+.preset-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.preset-btn {
+    padding: 7px 12px;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    border: 1px solid #F0E1E6;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1.5px solid #F0E1E6;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: #FFFCFD;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: var(--primary);
+}
+
+/* Поиск и фильтры записей */
+.filter-box {
+    margin-bottom: 10px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    border: 1.5px solid #F0E1E6;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background-color: #FFFCFD;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--primary);
+}
+
+.filter-pills {
+    display: flex;
+    gap: 8px;
+}
+
+.category-filter-pills {
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.filter-btn,
+.category-filter-btn {
+    flex: 1;
+    padding: 8px 10px;
+    background-color: var(--bg-color);
+    color: var(--text-muted);
+    border: 1px solid #F0E1E6;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.category-filter-btn {
+    flex: 0 1 auto;
+    padding: 7px 12px;
+}
+
+.filter-btn.active,
+.category-filter-btn.active {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Кнопки */
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 107, 149, 0.3);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+    background-color: var(--primary-hover);
+}
+
+/* Кнопки работы с данными */
+.data-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #FFD5E3;
+}
+
+.btn-danger-outline {
+    width: 100%;
+    padding: 13px;
+    background-color: transparent;
+    color: var(--red);
+    border: 1.5px solid #FFC9CD;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-danger-outline:hover {
+    background-color: #FFF0F1;
+}
+
+/* Элементы списков (клиенты, расходы, долги, месяцы) */
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #F5EBF0;
+    gap: 10px;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-info h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+.item-info p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.month-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.item-price {
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.month-profit-pos {
+    color: var(--green);
+}
+
+.month-profit-neg {
+    color: var(--red);
+}
+
+.status-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.status-paid {
+    background-color: #E0F7F4;
+    color: var(--green);
+}
+
+.status-unpaid {
+    background-color: #FEF3C7;
+    color: #D97706;
+}
+
+.btn-small {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+.btn-pay {
+    background-color: var(--green);
+    color: white;
+}
+
+.btn-delete {
+    background-color: #FFE8EC;
+    color: var(--red);
+}
+
+.empty-msg {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 10px 0;
+}
+
+/* Компактная нижняя панель навигации по центру приложения */
+.bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 480px;
+    background-color: var(--card-bg);
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    box-shadow: 0 8px 24px rgba(45, 35, 46, 0.12);
+    border: 1px solid var(--primary-light);
+    border-radius: 24px;
+    z-index: 20;
+}
+
+.nav-btn {
+    flex: 1;
+    max-width: 88px;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 6px 4px;
+    border-radius: 16px;
+    transition: all 0.2s;
+}
+
+.nav-icon {
+    font-size: 1.25rem;
+}
+
+.nav-btn.active {
+    color: var(--primary);
+    background-color: var(--primary-light);
+}

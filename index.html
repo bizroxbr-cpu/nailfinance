@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NailFinance — Учёт для бьюти-мастера</title>
+    <!-- Подключаем красивый современный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Подключаем файл стилей -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Верхняя шапка приложения -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>✨ NailFinance</h1>
+            <span class="badge">Мой бьюти-учёт</span>
+        </div>
+    </header>
+
+    <!-- Основная область с экранами -->
+    <main class="container">
+
+        <!-- ЭКРАН 1: ГЛАВНАЯ ФИНАНСОВАЯ ПАНЕЛЬ -->
+        <section id="tab-dashboard" class="screen active">
+            <div class="section-header-row">
+                <h2>Финансы за месяц</h2>
+                <select id="month-filter" class="month-select" aria-label="Выбор месяца">
+                    <option value="all">Все месяцы</option>
+                </select>
+            </div>
+
+            <!-- Карточка прогресса выполнения плана -->
+            <div class="card plan-card">
+                <div class="plan-header">
+                    <span>Выполнение плана</span>
+                    <strong id="dash-plan-percent">0%</strong>
+                </div>
+                <div class="progress-bar">
+                    <div id="dash-progress-fill" class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <p class="subtext">Цель: <span id="dash-plan-goal">50 000</span> ₽</p>
+            </div>
+
+            <!-- Сетка ключевых показателей -->
+            <div class="stats-grid">
+                <div class="card stat-card income">
+                    <span class="stat-label">Доход (на руки)</span>
+                    <strong class="stat-value" id="dash-income">0 ₽</strong>
+                </div>
+                <div class="card stat-card expense">
+                    <span class="stat-label">Расходы</span>
+                    <strong class="stat-value" id="dash-expense">0 ₽</strong>
+                </div>
+                <div class="card stat-card profit">
+                    <span class="stat-label">Чистая прибыль</span>
+                    <strong class="stat-value" id="dash-profit">0 ₽</strong>
+                </div>
+                <div class="card stat-card debt">
+                    <span class="stat-label">Долги клиентов</span>
+                    <strong class="stat-value" id="dash-debt">0 ₽</strong>
+                </div>
+            </div>
+
+            <!-- Блок аналитики и прогноза -->
+            <div class="card info-card">
+                <h3>💡 Финансовый помощник</h3>
+                <p>Можно безопасно отложить (20% от прибыли): <strong id="dash-safe-save">0 ₽</strong></p>
+                <p>Ожидаемый доход (факт + долги): <strong id="dash-forecast">0 ₽</strong></p>
+                <p>Топ-услуга по выручке: <strong id="dash-top-service">Пока нет данных</strong></p>
+            </div>
+
+            <!-- Разбивка доходов и расходов по месяцам -->
+            <div class="card">
+                <h3>📅 Динамика по месяцам</h3>
+                <div id="monthly-summary-list" class="list-container">
+                    <p class="empty-msg">Данных по месяцам пока нет</p>
+                </div>
+            </div>
+
+            <!-- Блок неоплаченных счетов (должников) -->
+            <div class="card">
+                <h3>⏳ Неоплаченные счета</h3>
+                <div id="debtors-list" class="list-container">
+                    <p class="empty-msg">Долгов нет, все клиенты умнички!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2: ЗАПИСИ И КЛИЕНТЫ -->
+        <section id="tab-clients" class="screen">
+            <h2>Записи клиентов</h2>
+            
+            <form id="client-form" class="card form-card">
+                <h3>+ Новая запись / услуга</h3>
+                <div id="quick-service-presets" class="preset-pills" aria-label="Быстрый выбор услуги">
+                    <button type="button" class="preset-btn" data-service="Маникюр + гель" data-category="Базовые услуги">Маникюр + гель</button>
+                    <button type="button" class="preset-btn" data-service="Педикюр базовый" data-category="Базовые услуги">Педикюр базовый</button>
+                    <button type="button" class="preset-btn" data-service="Дизайн / френч" data-category="Дизайн и укрепление">Дизайн / френч</button>
+                    <button type="button" class="preset-btn" data-service="Снятие + маникюр" data-category="Снятие и коррекция">Снятие + маникюр</button>
+                    <button type="button" class="preset-btn" data-service="Уход / масло в дом" data-category="Уход и доп. продажи">Уход / масло</button>
+                </div>
+                <input type="text" id="client-name" placeholder="Имя клиента (например, Анна)" required>
+                <input type="text" id="client-service" placeholder="Услуга (например, Маникюр + гель)" required>
+                <select id="client-category">
+                    <option value="Базовые услуги">💅 Базовые услуги</option>
+                    <option value="Дизайн и укрепление">✨ Дизайн и укрепление</option>
+                    <option value="Снятие и коррекция">🔄 Снятие и коррекция</option>
+                    <option value="Уход и доп. продажи">🧴 Уход и доп. продажи</option>
+                </select>
+                <input type="number" id="client-price" placeholder="Стоимость (₽)" required min="1">
+                <input type="date" id="client-date" required>
+                <select id="client-status">
+                    <option value="paid">✅ Оплачено сразу</option>
+                    <option value="unpaid">⏳ Не оплачено (в долг)</option>
+                </select>
+                <button type="submit" class="btn-primary">Сохранить запись</button>
+            </form>
+
+            <!-- Карточка редактирования выбранной записи клиента -->
+            <form id="edit-client-form" class="card form-card edit-card" style="display: none;">
+                <h3>✏️ Редактировать запись</h3>
+                <input type="hidden" id="edit-client-id">
+                <input type="text" id="edit-client-name" placeholder="Имя клиента" required>
+                <input type="text" id="edit-client-service" placeholder="Услуга" required>
+                <select id="edit-client-category">
+                    <option value="Базовые услуги">💅 Базовые услуги</option>
+                    <option value="Дизайн и укрепление">✨ Дизайн и укрепление</option>
+                    <option value="Снятие и коррекция">🔄 Снятие и коррекция</option>
+                    <option value="Уход и доп. продажи">🧴 Уход и доп. продажи</option>
+                </select>
+                <input type="number" id="edit-client-price" placeholder="Стоимость (₽)" required min="1">
+                <input type="date" id="edit-client-date" required>
+                <select id="edit-client-status">
+                    <option value="paid">✅ Оплачено</option>
+                    <option value="unpaid">⏳ В долг</option>
+                </select>
+                <div class="edit-actions">
+                    <button type="submit" class="btn-primary">Сохранить изменения</button>
+                    <button type="button" id="cancel-edit-btn" class="btn-secondary">Отмена</button>
+                </div>
+            </form>
+
+            <div class="card">
+                <h3>📈 Доходы по категориям</h3>
+                <div id="services-category-list" class="list-container">
+                    <p class="empty-msg">Записей пока нет</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>👩‍🎨 Клиентская база</h3>
+                <div id="clients-summary-list" class="list-container">
+                    <p class="empty-msg">Клиентов пока нет</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>История записей</h3>
+
+                <!-- Поиск и фильтр по статусу оплаты -->
+                <div class="filter-box">
+                    <input type="search" id="client-search" class="search-input" placeholder="🔍 Поиск по имени, услуге или категории...">
+                    <div class="filter-pills">
+                        <button type="button" class="filter-btn active" data-filter="all">Все</button>
+                        <button type="button" class="filter-btn" data-filter="paid">Оплачено</button>
+                        <button type="button" class="filter-btn" data-filter="unpaid">В долг</button>
+                    </div>
+                </div>
+
+                <div id="clients-list" class="list-container"></div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3: РАСХОДЫ -->
+        <section id="tab-expenses" class="screen">
+            <h2>Рабочие расходы</h2>
+
+            <form id="expense-form" class="card form-card">
+                <h3>+ Добавить расход</h3>
+                <input type="text" id="expense-title" placeholder="На что потратили? (Гель-лаки, аренда)" required>
+                <select id="expense-category">
+                    <option value="Материалы">💅 Материалы и расходники</option>
+                    <option value="Аренда">🏢 Аренда кабинета / места</option>
+                    <option value="Сервисы">📱 Сервисы и реклама</option>
+                    <option value="Обучение">🎓 Обучение и инструменты</option>
+                </select>
+                <input type="number" id="expense-amount" placeholder="Сумма расхода (₽)" required min="1">
+                <button type="submit" class="btn-primary">Добавить расход</button>
+            </form>
+
+            <!-- Карточка редактирования выбранного расхода -->
+            <form id="edit-expense-form" class="card form-card edit-card" style="display: none;">
+                <h3>✏️ Редактировать расход</h3>
+                <input type="hidden" id="edit-expense-id">
+                <input type="text" id="edit-expense-title" placeholder="На что потратили?" required>
+                <select id="edit-expense-category">
+                    <option value="Материалы">💅 Материалы и расходники</option>
+                    <option value="Аренда">🏢 Аренда кабинета / места</option>
+                    <option value="Сервисы">📱 Сервисы и реклама</option>
+                    <option value="Обучение">🎓 Обучение и инструменты</option>
+                </select>
+                <input type="number" id="edit-expense-amount" placeholder="Сумма расхода (₽)" required min="1">
+                <input type="date" id="edit-expense-date" required>
+                <div class="edit-actions">
+                    <button type="submit" class="btn-primary">Сохранить изменения</button>
+                    <button type="button" id="cancel-edit-expense-btn" class="btn-secondary">Отмена</button>
+                </div>
+            </form>
+
+            <div class="card">
+                <h3>📊 Расходы по категориям</h3>
+                <div id="expenses-category-list" class="list-container">
+                    <p class="empty-msg">Расходов пока нет</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Список трат</h3>
+
+                <!-- Фильтр списка трат по категориям -->
+                <div class="filter-pills category-filter-pills">
+                    <button type="button" class="category-filter-btn active" data-category="all">Все</button>
+                    <button type="button" class="category-filter-btn" data-category="Материалы">Материалы</button>
+                    <button type="button" class="category-filter-btn" data-category="Аренда">Аренда</button>
+                    <button type="button" class="category-filter-btn" data-category="Сервисы">Сервисы</button>
+                    <button type="button" class="category-filter-btn" data-category="Обучение">Обучение</button>
+                </div>
+
+                <div id="expenses-list" class="list-container"></div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 4: ПЛАНИРОВАНИЕ -->
+        <section id="tab-plan" class="screen">
+            <h2>Планирование дохода</h2>
+            
+            <div class="card form-card">
+                <h3>Цель на текущий месяц</h3>
+                <p class="subtext">Укажите сумму, которую хотите заработать за месяц:</p>
+                <input type="number" id="plan-input" placeholder="Например: 60000" min="1000">
+                <button id="save-plan-btn" class="btn-primary">Обновить цель</button>
+            </div>
+
+            <div class="card info-card">
+                <h3>Как считается прогноз?</h3>
+                <p>Система складывает деньги, которые уже у вас на руках, и сумму неоплаченных счетов клиентов.</p>
+                <p>Чтобы выполнить план, вам осталось заработать: <strong id="plan-remaining">0 ₽</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>💾 Данные и резервная копия</h3>
+                <p class="subtext" style="margin-bottom: 12px;">
+                    Данные хранятся в этом браузере. Вы можете загрузить демо-данные для проверки, выгрузить таблицу в CSV, сохранить резервную копию в файл, загрузить её обратно или очистить всё для старта с нуля.
+                </p>
+                <div class="data-actions">
+                    <button type="button" id="load-demo-btn" class="btn-secondary">Загрузить демо-данные</button>
+                    <button type="button" id="export-csv-btn" class="btn-secondary">Выгрузить отчёт в CSV</button>
+                    <button type="button" id="export-data-btn" class="btn-secondary">Скачать резервную копию</button>
+                    <button type="button" id="import-data-btn" class="btn-secondary">Загрузить резервную копию</button>
+                    <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;">
+                    <button type="button" id="reset-data-btn" class="btn-danger-outline">Очистить все данные</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 5: ИНСТРУКЦИЯ ПОЛЬЗОВАТЕЛЯ -->
+        <section id="tab-guide" class="screen">
+            <h2>Памятка мастера</h2>
+            
+            <div class="card guide-card">
+                <h3>1. Записывайте всё сразу</h3>
+                <p>Клиент ушёл — внесите запись во вкладку <b>«Записи»</b>. Это займёт 10 секунд, но убережёт от потери денег.</p>
+            </div>
+
+            <div class="card guide-card">
+                <h3>2. Контролируйте долги</h3>
+                <p>Если клиент переведёт деньги позже, выберите статус <b>«Не оплачено»</b>. Долг появится на Главном экране. Когда оплата придёт — просто нажмите кнопку <b>«Оплачено»</b> рядом с именем клиента.</p>
+            </div>
+
+            <div class="card guide-card">
+                <h3>3. Считайте чистую прибыль</h3>
+                <p>Покупка фрез, баз и аренда стола — это ваши расходы. Вносите их во вкладку <b>«Расходы»</b>, чтобы видеть реальный заработок, а не просто оборот.</p>
+            </div>
+
+            <div class="card guide-card">
+                <h3>4. Правило «копилки»</h3>
+                <p>На Главной панели приложение само подсказывает, какую сумму (20% от чистой прибыли) можно безопасно отложить на отпуск, налоги или крупную покупку.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Нижнее мобильное меню -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="tab-dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Главная</span>
+        </button>
+        <button class="nav-btn" data-target="tab-clients">
+            <span class="nav-icon">💅</span>
+            <span>Записи</span>
+        </button>
+        <button class="nav-btn" data-target="tab-expenses">
+            <span class="nav-icon">💸</span>
+            <span>Расходы</span>
+        </button>
+        <button class="nav-btn" data-target="tab-plan">
+            <span class="nav-icon">🎯</span>
+            <span>План</span>
+        </button>
+        <button class="nav-btn" data-target="tab-guide">
+            <span class="nav-icon">📖</span>
+            <span>Гайд</span>
+        </button>
+    </nav>
+
+    <!-- Подключаем файл логики -->
+    <script src="script.js"></script>
+</body>
+</html>
